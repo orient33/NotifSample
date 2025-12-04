@@ -9,5 +9,21 @@
     <string name="live_update_summary_text">Clicking the checkout button will simulate the tracking of an order with notifications styled with ProgressStyle.</string>
     <string name="checkout">Checkout</string>
     <string name="checking_out">Order placed</string>
-
+    <string name="order_placing_title">Your order is being placed</string>
+    <string name="order_placing_text">Confirming with bakery.</string>
+    <string name="order_placing_short">Placing</string>
+    <string name="order_preparing_title">Your order is being prepared</string>
+    <string name="order_preparing_text">Next step will be delivery</string>
+    <string name="order_preparing_short">Prepping</string>
+    <string name="order_on_way_title">Your order is on its way</string>
+    <string name="order_on_way_text">Enroute to destination</string>
+    <string name="order_arriving_title">Your order is arriving and has been dropped off</string>
+    <string name="order_arriving_text">Enjoy &amp; don\'t forget to refrigerate any perishable items.</string>
+    <string name="order_complete_title">Your order is complete.</string>
+    <string name="order_complete_text">Thank you for using XXX for your snacking needs.</string>
+    <string name="order_arrived_short">Arrived</string>
+    <string name="got_it">got it</string>
+    <string name="tip">tip</string>
+    <string name="rate_delivery">rate delivery</string>
+    <string name="order_placed">order placed</string>
 </resources>

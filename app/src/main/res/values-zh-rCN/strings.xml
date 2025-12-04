@@ -9,4 +9,21 @@
     <string name="live_update_summary_text">点击结账按钮将模拟订单跟踪，通知将使用ProgressStyle样式显示。</string>
     <string name="checkout">结账</string>
     <string name="checking_out">已下单</string>
+    <string name="order_placing_title">您的订单正在下单</string>
+    <string name="order_placing_text">正在与店家确认.</string>
+    <string name="order_placing_short">下单中</string>
+    <string name="order_preparing_title">订单准备中</string>
+    <string name="order_preparing_text">即将配送</string>
+    <string name="order_preparing_short">准备中</string>
+    <string name="order_on_way_title">正在配送中</string>
+    <string name="order_on_way_text">正在前往目的地</string>
+    <string name="order_arriving_title">您的订单已送达</string>
+    <string name="order_arriving_text">请享用，别忘了冷藏任何易腐食品。</string>
+    <string name="order_complete_title">订单已完成。</string>
+    <string name="order_complete_text">订单已送达,谢谢惠顾。</string>
+    <string name="order_arrived_short">已送达</string>
+    <string name="got_it">知道了</string>
+    <string name="tip">小费</string>
+    <string name="rate_delivery">评价此次配送</string>
+    <string name="order_placed">已下单00</string>
 </resources>

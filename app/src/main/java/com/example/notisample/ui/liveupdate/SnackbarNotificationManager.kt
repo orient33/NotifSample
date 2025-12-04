@@ -17,15 +17,14 @@ import java.util.logging.Level
 import java.util.logging.Logger
 
 // https://github.com/android/platform-samples/blob/main/samples/user-interface/live-updates/src
+@RequiresApi(Build.VERSION_CODES.BAKLAVA)
 object SnackbarNotificationManager {
     private lateinit var notificationManager: NotificationManager
     private lateinit var appContext: Context
     const val CHANNEL_ID = "live_updates_channel_id"
-    private const val CHANNEL_NAME = "live_updates_channel_name"
+    private const val CHANNEL_NAME = "live_updates_channel"
     private const val NOTIFICATION_ID = 1234
 
-
-    @RequiresApi(Build.VERSION_CODES.O)
     fun initialize(context: Context, notifManager: NotificationManager) {
         notificationManager = notifManager
         val channel = NotificationChannel(CHANNEL_ID, CHANNEL_NAME, IMPORTANCE_DEFAULT)
@@ -35,23 +34,21 @@ object SnackbarNotificationManager {
 
     private enum class OrderState(val delay: Long) {
         INITIALIZING(5000) {
-            @RequiresApi(Build.VERSION_CODES.BAKLAVA)
             override fun buildNotification(): NotificationCompat.Builder {
                 return buildBaseNotification(appContext, INITIALIZING)
                     .setSmallIcon(R.drawable.ic_launcher_foreground)
-                    .setContentTitle("You order is being placed")
-                    .setContentText("Confirming with bakery...")
-                    .setShortCriticalText("Placing")
+                    .setContentTitle(appContext.getString(R.string.order_placing_title))
+                    .setContentText(appContext.getString(R.string.order_placing_text))
+                    .setShortCriticalText(appContext.getString(R.string.order_placing_short))
                     .setStyle(buildBaseProgressStyle(INITIALIZING).setProgressIndeterminate(true))
             }
         },
         FOOD_PREPARATION(9000) {
-            @RequiresApi(Build.VERSION_CODES.BAKLAVA)
             override fun buildNotification(): NotificationCompat.Builder {
                 return buildBaseNotification(appContext, FOOD_PREPARATION)
-                    .setContentTitle("Your order is being prepared")
-                    .setContentText("Next step will be delivery")
-                    .setShortCriticalText("Prepping")
+                    .setContentTitle(appContext.getString(R.string.order_preparing_title))
+                    .setContentText(appContext.getString(R.string.order_preparing_text))
+                    .setShortCriticalText(appContext.getString(R.string.order_preparing_short))
                     .setLargeIcon(
                         IconCompat.createWithResource(
                             appContext, R.drawable.cupcake
@@ -61,11 +58,10 @@ object SnackbarNotificationManager {
             }
         },
         FOOD_ENROUTE(13000) {
-            @RequiresApi(Build.VERSION_CODES.BAKLAVA)
             override fun buildNotification(): NotificationCompat.Builder {
                 return buildBaseNotification(appContext, FOOD_ENROUTE)
-                    .setContentTitle("Your order is on its way")
-                    .setContentText("Enroute to destination")
+                    .setContentTitle(appContext.getString(R.string.order_on_way_title))
+                    .setContentText(appContext.getString(R.string.order_on_way_text))
                     .setStyle(
                         buildBaseProgressStyle(FOOD_ENROUTE)
                             .setProgressTrackerIcon(
@@ -86,11 +82,10 @@ object SnackbarNotificationManager {
             }
         },
         FOOD_ARRIVING(18000) {
-            @RequiresApi(Build.VERSION_CODES.BAKLAVA)
             override fun buildNotification(): NotificationCompat.Builder {
                 return buildBaseNotification(appContext, FOOD_ARRIVING)
-                    .setContentTitle("Your order is arriving and has been dropped off")
-                    .setContentText("Enjoy & don't forget to refrigerate any perishable items.")
+                    .setContentTitle(appContext.getString(R.string.order_arriving_title))
+                    .setContentText(appContext.getString(R.string.order_arriving_text))
                     .setStyle(
                         buildBaseProgressStyle(FOOD_ARRIVING)
                             .setProgressTrackerIcon(
@@ -111,11 +106,10 @@ object SnackbarNotificationManager {
             }
         },
         ORDER_COMPLETE(21000) {
-            @RequiresApi(Build.VERSION_CODES.BAKLAVA)
             override fun buildNotification(): NotificationCompat.Builder {
                 return buildBaseNotification(appContext, ORDER_COMPLETE)
-                    .setContentTitle("Your order is complete.")
-                    .setContentText("Thank you for using JetSnack for your snacking needs.")
+                    .setContentTitle(appContext.getString(R.string.order_complete_title))
+                    .setContentText(appContext.getString(R.string.order_complete_text))
                     .setStyle(
                         buildBaseProgressStyle(ORDER_COMPLETE)
                             .setProgressTrackerIcon(
@@ -125,7 +119,7 @@ object SnackbarNotificationManager {
                             )
                             .setProgress(100)
                     )
-                    .setShortCriticalText("Arrived")
+                    .setShortCriticalText(appContext.getString(R.string.order_arrived_short))
                     .setLargeIcon(
                         IconCompat.createWithResource(
                             appContext, R.drawable.cupcake
@@ -135,7 +129,6 @@ object SnackbarNotificationManager {
         };
 
 
-        @RequiresApi(Build.VERSION_CODES.BAKLAVA)
         fun buildBaseProgressStyle(orderState: OrderState): ProgressStyle {
             val pointColor = Color.valueOf(
                 236f / 255f, // Normalize red value to be between 0.0 and 1.0
@@ -193,8 +186,10 @@ object SnackbarNotificationManager {
             return progressStyle
         }
 
-        @RequiresApi(Build.VERSION_CODES.O)
-        fun buildBaseNotification(appContext: Context, orderState: OrderState): NotificationCompat.Builder {
+        fun buildBaseNotification(
+            appContext: Context,
+            orderState: OrderState
+        ): NotificationCompat.Builder {
             val notificationBuilder = NotificationCompat.Builder(appContext, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_launcher_foreground)
                 .setOngoing(true)
@@ -207,16 +202,28 @@ object SnackbarNotificationManager {
                 FOOD_ARRIVING ->
                     notificationBuilder
                         .addAction(
-                            NotificationCompat.Action.Builder(null, "Got it", null).build()
+                            NotificationCompat.Action.Builder(
+                                null,
+                                appContext.getString(R.string.got_it),
+                                null
+                            ).build()
                         )
                         .addAction(
-                            NotificationCompat.Action.Builder(null, "Tip", null).build()
+                            NotificationCompat.Action.Builder(
+                                null,
+                                appContext.getString(R.string.tip),
+                                null
+                            ).build()
                         )
+
                 ORDER_COMPLETE ->
                     notificationBuilder
                         .addAction(
                             NotificationCompat.Action.Builder(
-                                null, "Rate delivery", null).build()
+                                null,
+                                appContext.getString(R.string.rate_delivery),
+                                null
+                            ).build()
                         )
             }
             return notificationBuilder
@@ -225,7 +232,6 @@ object SnackbarNotificationManager {
         abstract fun buildNotification(): NotificationCompat.Builder
     }
 
-    @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     fun start() {
         for (state in OrderState.entries) {
             val notification = state.buildNotification().build()
@@ -233,11 +239,13 @@ object SnackbarNotificationManager {
             Logger.getLogger("canPostPromotedNotifications")
                 .log(
                     Level.INFO,
-                    notificationManager.canPostPromotedNotifications().toString())
+                    notificationManager.canPostPromotedNotifications().toString()
+                )
             Logger.getLogger("hasPromotableCharacteristics")
                 .log(
                     Level.INFO,
-                    notification.hasPromotableCharacteristics().toString())
+                    notification.hasPromotableCharacteristics().toString()
+                )
 
             Handler(Looper.getMainLooper()).postDelayed({
                 notificationManager.notify(NOTIFICATION_ID, notification)
@@ -245,7 +253,6 @@ object SnackbarNotificationManager {
         }
     }
 
-    @RequiresApi(Build.VERSION_CODES.BAKLAVA)
     fun isPostPromotionsEnabled(): Boolean {
         return notificationManager.canPostPromotedNotifications()
     }

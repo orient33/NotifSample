@@ -59,20 +59,24 @@ fun LiveUpdateSample() {
                 .fillMaxSize()
                 .padding(contentPadding),
         ) {
+            // 通知权限检查， 如需要 显示提示，并请求权限
             NotificationPermission()
             Spacer(modifier = Modifier.height(4.dp))
+            // LiveUpdate Post Promoted Permission检查， 若被关闭 提示用户开启
             NotificationPostPromotedPermission()
             Text(stringResource( R.string.live_update_summary_text))
             Spacer(modifier = Modifier.height(4.dp))
+            val str = stringResource(R.string.order_placed) //TODO 是否有更好的方法
+            // 点击checkout开始订单跟踪--发送live updates通知 并后续更新
             Button(
                 onClick = {
                     onCheckout()
                     scope.launch {
-                        snackbarHostState.showSnackbar("Order placed")
+                        snackbarHostState.showSnackbar(str)
                     }
                 },
             ) {
-                Text("Checkout")
+                Text(stringResource(R.string.checkout))
             }
         }
     }
