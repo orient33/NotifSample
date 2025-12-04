@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">通知Sample</string>
+    <!-- Notification permission -->
+    <string name="permission_grant">授权</string>
+    <string name="permission_message">请授予通知权限。</string>
+    <string name="permission_rationale">通知用于订单跟踪。</string>
+    <string name="post_promoted_permission_message">请授予应用实时更新通知权限，这对于获得增强的订单跟踪用户体验至关重要。</string>
+    <string name="to_settings">前往设置</string>
+    <string name="live_update_summary_text">点击结账按钮将模拟订单跟踪，通知将使用ProgressStyle样式显示。</string>
+    <string name="checkout">结账</string>
+    <string name="checking_out">已下单</string>
+</resources>
