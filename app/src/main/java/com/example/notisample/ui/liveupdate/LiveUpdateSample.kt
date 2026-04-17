@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.example.notisample.R
+import com.example.notisample.ui.notif.BaseNotif
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
@@ -61,6 +63,9 @@ fun LiveUpdateSample() {
         ) {
             // 通知权限检查， 如需要 显示提示，并请求权限
             NotificationPermission()
+            Spacer(modifier = Modifier.height(4.dp))
+            BaseNotif()
+            HorizontalDivider()
             Spacer(modifier = Modifier.height(4.dp))
             // LiveUpdate Post Promoted Permission检查， 若被关闭 提示用户开启
             NotificationPostPromotedPermission()
